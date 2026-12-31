@@ -30,7 +30,7 @@ jobs:
     steps:
       ### GENERIC COOKIECUTTER INITIALIZATION STEPS ###
       - name: check out the codebase
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: set up python 3
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
@@ -161,7 +161,7 @@ jobs:
     steps:
       ### INITIALIZATION ###
       - name: check out the codebase
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: set up python ${{ matrix.python-version }} using github's action
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
