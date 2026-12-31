@@ -128,6 +128,7 @@ jobs:
           ignore-unfixed: true
           vuln-type: "os,library"
           severity: "CRITICAL,HIGH"
+          trivyignores: ./some-package/.trivyignore.yaml
 
       # We've successfully built it, we've successfully statically scanned it,
       # and now we run it
