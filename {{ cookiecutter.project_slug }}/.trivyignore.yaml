@@ -1,0 +1,9 @@
+---
+vulnerabilities:
+  - id: CVE-2025-47273
+    purls:
+      - pkg:pypi/setuptools@70.3.0
+    statement: >-
+      Not the installed setuptools but the version pip names for its bundled
+      pkg_resources. The vulnerable module, setuptools.package_index, is not
+      part of pip.

@@ -51,7 +51,7 @@ jobs:
           tags: "{{ cookiecutter.dockerhub_username }}/{{ cookiecutter.project_slug }}:local"
 
       - name: Run Trivy vulnerability scanner on built Image.
-        uses: aquasecurity/trivy-action@0.7.1
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: "{{ cookiecutter.dockerhub_username }}/{{ cookiecutter.project_slug }}:local"
           format: table
@@ -60,6 +60,7 @@ jobs:
           ignore-unfixed: true
           vuln-type: "os,library"
           severity: "CRITICAL,HIGH"
+          trivyignores: ./.trivyignore.yaml
 
   smoke-test:
     runs-on: ubuntu-latest
@@ -134,7 +135,7 @@ jobs:
       - name: setup ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "2.7.0"
+          ruby-version: "3.4"
 
       - name: install asciidoctor
         run: gem install --no-document asciidoctor rouge coderay

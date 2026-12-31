@@ -86,11 +86,17 @@ repos:
         args: [--py37-plus, --add-import, "from __future__ import annotations"]
 
   # formats docstrings to follow PEP 257.
-  - repo: https://github.com/PyCQA/docformatter
-    rev: v1.4
+  # not from its repository: pre-commit refuses the hook manifest of the versions before v1.7.6,
+  #   and the later ones insert blank lines that flake8 rejects (E303)
+  - repo: local
     hooks:
       - id: docformatter
+        name: docformatter
+        entry: docformatter
         args: [--in-place]
+        language: python
+        types: [python]
+        additional_dependencies: [docformatter==1.4]
 
   # flake8 is a python tool that glues together…
   #   pycodestyle (befriended with `black` through config changes),
