@@ -47,19 +47,17 @@ jobs:
           - Windows
           - macOS
         python-version:
-          - "3.7"
-          - "3.8"
-          - "3.9"
           - "3.10"
+          - "3.11"
         pip-version:
           - "latest"
           - "previous"
         include:
           - os: Ubuntu
-            python-version: 3.11-dev
+            python-version: 3.12-dev
             pip-version: latest
           - os: Ubuntu
-            python-version: 3.7
+            python-version: "3.10"
             pip-version: main
     env:
       PY_COLORS: 1
@@ -86,11 +84,12 @@ jobs:
 
       - name: get pip cache dir
         id: pip-cache
+        shell: bash
         run: |
-          echo "::set-output name=dir::$(pip cache dir)"
+          echo "dir=$(pip cache dir)" >> "$GITHUB_OUTPUT"
 
       - name: setup/activate pip cache
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: "{% raw %}${{ steps.pip-cache.outputs.dir }}{% endraw %}"
           key: >-
@@ -132,7 +131,7 @@ jobs:
           - MacOS
           - Windows
         python-version:
-          - pypy-3.7
+          - pypy-3.10
         pip-version:
           - latest
     env:
