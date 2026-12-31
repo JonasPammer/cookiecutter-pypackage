@@ -131,7 +131,7 @@ jobs:
           - MacOS
           - Windows
         python-version:
-          - pypy-3.10
+          - pypy-3.11
         pip-version:
           - latest
     env:

@@ -96,7 +96,7 @@ jobs:
       - name: set up python 3 (pypy)
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5
         with:
-          python-version: "pypy-3.10"
+          python-version: "pypy-3.11"
 
       - name: Run tox with '${{ env.TOXENV }}' environment
         run: |
